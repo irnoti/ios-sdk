@@ -4,18 +4,20 @@ What you can and cannot rely on. Reviewed 2026-12-29; gaps are stated as gaps.
 
 ## Versioning
 
-- The API has one version, `v1`: this SDK uses `https://api.irnoti.ir/v1/sdk`.
-- There is **no published deprecation or sunset policy** yet: no minimum notice period, and no `Deprecation`, `Sunset` or version response headers.
+- The API version is in the path: this SDK uses `https://api.irnoti.ir/v1/sdk`.
+- Within `v1`, changes are additive. Removing or changing existing behaviour is announced **at least 6 months** ahead.
+- A route that is going away says so on every answer: `Deprecation` ([RFC 9745](https://www.rfc-editor.org/rfc/rfc9745)), `Sunset` ([RFC 8594](https://www.rfc-editor.org/rfc/rfc8594)) and `Link: <…>; rel="deprecation"` to the replacement. Log these headers if you call the API directly.
+- A security or legal fix can come sooner, and is announced as such.
 - The SDKs are versioned separately from the API, with [Semantic Versioning](https://semver.org/). See `CHANGELOG.md`.
 
 ## Contract tests
 
 - **SDKs:** **this repository has no automated tests**, and there is no contract test between it and the device API.
-- **Not covered:** request and response **schemas** are not contract-tested.
+- **Not covered:** the answers of the device API and push payloads.
 
 ## Breaking changes
 
-There is no formal, published breaking-change process yet. To protect your integration:
+**Breaking** means a change that can stop a working integration: a removed route or field, a changed type or meaning, a new required input, a stricter rule, or a changed default. New routes, optional inputs, fields, event names and error codes are **not** breaking. To stay safe:
 
 - Depend on a version tag of this SDK, not on `main`.
 - Read `CHANGELOG.md` before upgrading.
@@ -43,7 +45,7 @@ Limits are counted by public IP, so users behind one network share them. A `429`
 
 ## Webhooks
 
-This SDK neither receives nor sends webhooks. Server webhooks (retry, signature, no replay) are described in the server SDKs, for example [node-sdk](https://github.com/irnoti/node-sdk/blob/main/docs/RELIABILITY.md).
+This SDK neither receives nor sends webhooks. Server webhooks (retry, signature, replay) are described in the server SDKs, for example [node-sdk](https://github.com/irnoti/node-sdk/blob/main/docs/RELIABILITY.md).
 
 ## SLA and response time
 
