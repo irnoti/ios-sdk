@@ -156,6 +156,20 @@ curl -X POST "https://api.irnoti.ir/v1/sdk-apps/APP_ID/send" \
 | Notifications are not delivered | Check the APNs key in Firebase, the Xcode capabilities, and that the Firebase project is the same one. The simulator can't receive remote notifications; use a real device. |
 | The image is not shown | Add the Notification Service Extension and make sure `mutable-content` is enabled (the server sets it automatically). The image URL must be `https`. |
 
+## Reliability and API guarantees
+
+| Question | Today |
+|---|---|
+| Stable API versioning? | One version, `/v1`. No published deprecation policy yet. |
+| Automated API contract tests? | No, not for this SDK. |
+| Are breaking changes managed? | No published notice period yet. Depend on a version tag. |
+| Same retry policy everywhere? | No. Reports are queued and retried; other calls are best effort. |
+| Rate limits per account, key, IP, service? | By client IP and endpoint. **Not** per app key. |
+| Webhook retry and replay? | Not used by this SDK. |
+| Published SLA / response time? | No. Live status: [irnoti.com/server-status](https://irnoti.com/server-status). |
+
+Details: **[docs/RELIABILITY.md](docs/RELIABILITY.md)**.
+
 ## License
 
 The license is determined by the repository owner (see the `LICENSE` file).
